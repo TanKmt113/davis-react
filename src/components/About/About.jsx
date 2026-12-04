@@ -6,69 +6,74 @@ const About = ({ data }) => {
   const { imgLink, title, subtitle, text, tags, experienceBadge } = data;
 
   return (
-    <section id="about" className="relative py-24 bg-transparent overflow-hidden z-10">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px] top-[10%] left-[-5%]"></div>
-        <div className="absolute w-[400px] h-[400px] rounded-full bg-accent-purple/5 blur-[120px] bottom-[10%] right-[-5%]"></div>
-      </div>
+    <section id="about" className="relative py-20 md:py-28 bg-white border-y border-zinc-200/80 overflow-hidden z-10">
+      <div className="max-w-container-max mx-auto w-full px-6 md:px-8 relative z-10">
+        <SectionHeading
+          eyebrow="01 / Giới thiệu"
+          title="Đối tác công nghệ tin cậy"
+          subtitle="Làm website · WordPress · Shopify · Landing page · Hà Nội & toàn quốc"
+          align="left"
+        />
 
-      <div className="max-w-container-max mx-auto w-full px-6 relative z-10">
-        <div className="mb-16 text-center">
-          <SectionHeading title="Đối tác công nghệ tin cậy" subtitle="Hiểu nghiệp vụ — triển khai đúng hạn — bàn giao ổn định" />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Bento Card 1: Intro Card (Col span 7) */}
-          <div 
+          <div
             {...wowProps(
-              'lg:col-span-7 glass-card rounded-2xl p-8 md:p-10 border border-border-slate bg-surface/30 backdrop-blur-xl relative group overflow-hidden flex flex-col justify-between',
-              'fadeInRight',
+              'lg:col-span-7 rounded-3xl p-8 md:p-10 border border-zinc-200/90 bg-[#fafafa] relative group overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-zinc-300',
+              'fadeInUp',
             )}
           >
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-purple to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            
             <div>
-              <span className="font-mono-label text-xs text-primary uppercase tracking-widest font-semibold">Giá trị hợp tác</span>
-              <h3 className="font-headline-lg-mobile text-3xl md:text-4xl text-text-primary mt-2 mb-2 tracking-tight font-bold">
+              <span className="inline-flex items-center gap-2 font-mono-label text-xs text-primary uppercase tracking-[0.14em] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                Giá trị hợp tác
+              </span>
+              <h3 className="font-headline-lg text-2xl sm:text-3xl md:text-[34px] text-zinc-950 mt-3 mb-2 tracking-[-0.025em] font-bold leading-tight">
                 {title}
               </h3>
-              <h4 className="font-headline-md text-lg md:text-xl text-primary mb-6 tracking-wide font-medium">
+              <h4 className="font-body-base text-base md:text-lg text-zinc-600 mb-6 font-medium">
                 {subtitle}
               </h4>
-              <p className="font-body-base text-base text-text-secondary leading-relaxed">
+              <p className="font-body-base text-[15px] md:text-base text-zinc-600 leading-[1.8]">
                 {text}
               </p>
             </div>
-            
-            <div className="mt-8 flex flex-wrap gap-2.5">
+
+            <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-wrap gap-2">
               {(tags ?? []).map((tag, i) => (
-                <span key={i} className="bg-primary/5 border border-primary/10 text-primary px-3.5 py-1.5 rounded-full font-mono-label text-xs">{tag}</span>
+                <span
+                  key={i}
+                  className="bg-white border border-zinc-200 text-zinc-700 px-3.5 py-1.5 rounded-lg font-mono-label text-xs font-medium"
+                >
+                  {tag}
+                </span>
               ))}
             </div>
           </div>
 
           {/* Bento Card 2: Photo Card (Col span 5) */}
-          <div 
+          <div
             {...wowProps(
-              'lg:col-span-5 glass-card rounded-2xl overflow-hidden border border-border-slate bg-surface/30 backdrop-blur-xl relative group flex items-center justify-center p-5',
-              'fadeInLeft',
-              { delay: 150 },
+              'lg:col-span-5 rounded-3xl overflow-hidden border border-zinc-200/90 bg-[#fafafa] relative group flex items-center justify-center p-3.5',
+              'fadeInUp',
+              { delay: 120 },
             )}
           >
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary to-accent-purple opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            
-            <div className="relative w-full aspect-square md:aspect-video lg:aspect-square rounded-xl overflow-hidden border border-border-slate shadow-2xl">
-              <img 
-                src={imgLink || "/images/section/ava1.jpg"} 
-                alt={title} 
-                className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+            <div className="relative w-full h-full min-h-[320px] aspect-square md:aspect-video lg:aspect-auto rounded-2xl overflow-hidden bg-zinc-100">
+              <img
+                src={imgLink || '/images/section/ava1.jpg'}
+                alt={title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-accent-purple/35 to-primary/20 mix-blend-overlay"></div>
-              
-              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md border border-border-slate px-4 py-2.5 rounded-xl">
-                <p className="font-mono-label text-[10px] text-primary uppercase tracking-widest font-bold">{experienceBadge?.label ?? 'Kinh nghiệm'}</p>
-                <p className="font-label-caps text-xs text-text-primary font-bold mt-0.5">{experienceBadge?.value ?? '3+ Năm Thực Chiến'}</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent" />
+
+              <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-zinc-950/85 backdrop-blur-md border border-white/10 px-4 py-3 rounded-2xl text-white">
+                <p className="font-mono-label text-[10px] text-orange-400 uppercase tracking-[0.16em] font-semibold">
+                  {experienceBadge?.label ?? 'Kinh nghiệm'}
+                </p>
+                <p className="font-headline-md text-sm text-white font-bold mt-0.5">
+                  {experienceBadge?.value ?? '3+ Năm Thực Chiến'}
+                </p>
               </div>
             </div>
           </div>

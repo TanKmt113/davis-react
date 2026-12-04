@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Icon } from '@iconify/react';
+import SectionHeading from '../SectionHeading/SectionHeading';
 import { sendContactMessage } from '../../services/contactService';
 import { wowProps } from '../../utils/wowProps';
 
@@ -18,7 +19,7 @@ const Contact = ({ data }) => {
   const [alert, setAlert] = useState({
     show: false,
     message: '',
-    type: '', // 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' or 'bg-red-500/10 text-red-400 border-red-500/20'
+    type: '',
   });
 
   const handleChange = (e) => {
@@ -39,7 +40,7 @@ const Contact = ({ data }) => {
       setAlert({
         show: true,
         message: 'Cảm ơn! Tin nhắn của bạn đã được gửi thành công.',
-        type: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+        type: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       });
       setFormData({ name: '', email: '', subject: '', msg: '' });
       setTimeout(() => setAlert({ show: false, message: '', type: '' }), 5000);
@@ -47,52 +48,60 @@ const Contact = ({ data }) => {
       setAlert({
         show: true,
         message: error instanceof Error ? error.message : 'Đã xảy ra lỗi khi gửi tin nhắn. Vui lòng thử lại sau.',
-        type: 'bg-red-500/10 text-red-400 border-red-500/20',
+        type: 'bg-red-50 text-red-700 border-red-200',
       });
     } finally {
       setLoading(false);
     }
   };
 
+  const inputClass =
+    'w-full bg-[#fafafa] hover:bg-white focus:bg-white text-zinc-950 placeholder:text-zinc-400 rounded-xl px-4 py-3 text-sm md:text-[15px] border border-zinc-200 focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/5 focus:outline-none transition-all';
+
   return (
-    <section id="contact" className="relative py-24 bg-transparent overflow-hidden z-10">
-      {/* Background Glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px] top-[20%] left-[-10%]"></div>
-        <div className="absolute w-[500px] h-[500px] rounded-full bg-accent-purple/5 blur-[120px] bottom-[20%] right-[-10%]"></div>
-      </div>
+    <section id="contact" className="relative py-20 md:py-28 bg-white border-t border-zinc-200/80 overflow-hidden z-10">
+      <div className="max-w-container-max mx-auto w-full px-6 md:px-8 relative z-10">
+        <SectionHeading
+          eyebrow="05 / Liên hệ"
+          title="Bắt đầu dự án cùng nhau"
+          subtitle="Dù là yêu cầu làm website mới, nâng cấp hệ thống, hay hợp tác dài hạn, tôi luôn sẵn sàng trao đổi và đề xuất giải pháp phù hợp."
+          align="left"
+        />
 
-      <div className="max-w-container-max mx-auto w-full px-6 relative z-10">
-        <div {...wowProps('mb-16 text-center lg:text-left', 'fadeInUp')}>
-          <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-text-primary tracking-tight mb-4">
-            Liên Hệ
-          </h2>
-          <p className="font-body-lg text-body-lg text-text-secondary max-w-2xl">
-            Hãy bắt đầu cuộc hội thoại. Dù là một yêu cầu kỹ thuật, cơ hội hợp tác, hay tư vấn xây dựng hệ thống, tôi luôn sẵn sàng lắng nghe.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Contact Form Card */}
-          <div {...wowProps('lg:col-span-8 glass-card rounded-2xl p-8 md:p-12 border border-border-slate bg-surface/30 backdrop-blur-xl hover:-translate-y-1 transition-all duration-500 hover:shadow-[0_20px_40px_rgba(249,115,22,0.08)] relative group', 'fadeInRight', { delay: 150 })}>
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-purple to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            
+          <div
+            {...wowProps(
+              'lg:col-span-7 rounded-3xl p-7 md:p-10 border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(9,9,11,0.03)]',
+              'fadeInUp',
+              { delay: 100 },
+            )}
+          >
             {alert.show && (
-              <div className={`mb-6 p-4 rounded-xl border text-sm font-semibold flex items-center gap-2 ${alert.type}`}>
-                <Icon icon={alert.type.includes('emerald') ? 'material-symbols:check-circle-outline-rounded' : 'material-symbols:error-outline-rounded'} className="text-xl shrink-0" />
+              <div className={`mb-6 p-4 rounded-2xl border text-sm font-medium flex items-center gap-2.5 ${alert.type}`}>
+                <Icon
+                  icon={
+                    alert.type.includes('emerald')
+                      ? 'material-symbols:check-circle-outline-rounded'
+                      : 'material-symbols:error-outline-rounded'
+                  }
+                  className="text-xl shrink-0"
+                />
                 {alert.message}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-2">
-                  <label className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest" htmlFor="name">Họ và tên</label>
-                  <input 
-                    className="w-full bg-surface-variant/20 hover:bg-surface-variant/35 text-text-primary placeholder:text-outline-variant/60 rounded-xl px-4 py-3 font-body-base text-body-base border border-border-slate focus:border-primary/50 focus:outline-none transition-colors"
-                    id="name" 
+                  <label className="block font-mono-label text-xs text-zinc-600 uppercase tracking-wider font-semibold" htmlFor="name">
+                    Họ và tên
+                  </label>
+                  <input
+                    className={inputClass}
+                    id="name"
                     name="name"
-                    placeholder="Nhập họ và tên của bạn" 
+                    placeholder="Nguyễn Văn A"
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
@@ -100,12 +109,14 @@ const Contact = ({ data }) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest" htmlFor="email">Email</label>
-                  <input 
-                    className="w-full bg-surface-variant/20 hover:bg-surface-variant/35 text-text-primary placeholder:text-outline-variant/60 rounded-xl px-4 py-3 font-body-base text-body-base border border-border-slate focus:border-primary/50 focus:outline-none transition-colors"
-                    id="email" 
+                  <label className="block font-mono-label text-xs text-zinc-600 uppercase tracking-wider font-semibold" htmlFor="email">
+                    Email
+                  </label>
+                  <input
+                    className={inputClass}
+                    id="email"
                     name="email"
-                    placeholder="Nhập email của bạn" 
+                    placeholder="email@domain.com"
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -113,86 +124,124 @@ const Contact = ({ data }) => {
                   />
                 </div>
               </div>
+
               <div className="space-y-2">
-                <label className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest" htmlFor="subject">Chủ đề</label>
-                <input 
-                  className="w-full bg-surface-variant/20 hover:bg-surface-variant/35 text-text-primary placeholder:text-outline-variant/60 rounded-xl px-4 py-3 font-body-base text-body-base border border-border-slate focus:border-primary/50 focus:outline-none transition-colors"
-                  id="subject" 
+                <label className="block font-mono-label text-xs text-zinc-600 uppercase tracking-wider font-semibold" htmlFor="subject">
+                  Chủ đề
+                </label>
+                <input
+                  className={inputClass}
+                  id="subject"
                   name="subject"
-                  placeholder="Tiêu đề lời nhắn..." 
+                  placeholder="Ví dụ: Làm website bán hàng / Tích hợp API..."
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
                   required
                 />
               </div>
+
               <div className="space-y-2">
-                <label className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest" htmlFor="msg">Lời nhắn</label>
-                <textarea 
-                  className="w-full bg-surface-variant/20 hover:bg-surface-variant/35 text-text-primary placeholder:text-outline-variant/60 rounded-xl px-4 py-3 font-body-base text-body-base border border-border-slate focus:border-primary/50 focus:outline-none transition-colors resize-none"
-                  id="msg" 
+                <label className="block font-mono-label text-xs text-zinc-600 uppercase tracking-wider font-semibold" htmlFor="msg">
+                  Nội dung yêu cầu
+                </label>
+                <textarea
+                  className={`${inputClass} resize-none`}
+                  id="msg"
                   name="msg"
-                  placeholder="Chi tiết yêu cầu của bạn..." 
+                  placeholder="Mô tả ngắn gọn nhu cầu, ngân sách hoặc timeline dự kiến..."
                   rows={5}
                   value={formData.msg}
                   onChange={handleChange}
                   required
                 />
               </div>
-              <button 
-                className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-accent-purple to-primary hover:from-white hover:to-orange-500 rounded-full font-label-caps text-label-caps text-stone-900 uppercase tracking-widest transition-all duration-300 hover:shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:scale-102 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+
+              <button
+                className="w-full md:w-auto px-8 py-3.5 bg-zinc-950 hover:bg-primary rounded-full text-sm font-semibold text-white tracking-wide transition-all duration-200 shadow-sm hover:shadow-[0_10px_24px_-8px_rgba(234,88,12,0.45)] inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 type="submit"
                 disabled={loading}
               >
-                Gửi tin nhắn
-                <span className="material-symbols-outlined text-[18px]">send</span>
+                {loading ? 'Đang gửi...' : 'Gửi tin nhắn'}
+                <Icon icon="material-symbols:send-rounded" className="text-base" />
               </button>
             </form>
           </div>
 
-          {/* Contact Info Sidebar */}
-          <div {...wowProps('lg:col-span-4 flex flex-col gap-6', 'fadeInLeft', { delay: 250 })}>
-            <div className="glass-card rounded-2xl p-8 border border-border-slate bg-surface/30 backdrop-blur-xl relative group">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-purple to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              <h3 className="font-headline-md text-headline-md text-text-primary mb-6">{title}</h3>
-              <p className="font-body-base text-body-base text-text-secondary leading-relaxed mb-6">{text}</p>
-              
-              <div className="space-y-6">
-                <a className="flex items-center gap-4 group hover:text-primary transition-colors" href="mailto:dotrongtan113@gmail.com">
-                  <div className="w-12 h-12 rounded-full bg-surface-variant/35 flex items-center justify-center group-hover:bg-surface-bright transition-colors text-text-secondary group-hover:text-primary">
-                    <span className="material-symbols-outlined text-xl">mail</span>
+          {/* High-Contrast Obsidian Contact Info Card */}
+          <div
+            {...wowProps(
+              'lg:col-span-5 rounded-3xl p-8 md:p-10 bg-zinc-950 text-white flex flex-col justify-between relative overflow-hidden',
+              'fadeInUp',
+              { delay: 180 },
+            )}
+          >
+            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-orange-500/15 blur-3xl pointer-events-none" />
+
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.16em] text-orange-400 font-semibold mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
+                Thông tin kết nối
+              </span>
+              <h3 className="font-headline-md text-2xl font-bold text-white tracking-tight mb-3">
+                {title || 'Liên hệ trực tiếp'}
+              </h3>
+              <p className="text-sm md:text-[15px] text-zinc-400 leading-relaxed mb-8">
+                {text}
+              </p>
+
+              <div className="space-y-4">
+                <a
+                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors group"
+                  href="mailto:dotrongtan113@gmail.com"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-orange-400 group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                    <Icon icon="material-symbols:mail-outline-rounded" className="text-xl" />
                   </div>
-                  <div>
-                    <p className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest mb-0.5">Email</p>
-                    <p className="font-body-base text-body-base text-text-primary font-semibold">dotrongtan113@gmail.com</p>
+                  <div className="min-w-0">
+                    <p className="font-mono-label text-[10px] text-zinc-400 uppercase tracking-widest">Email</p>
+                    <p className="text-sm text-white font-semibold truncate">dotrongtan113@gmail.com</p>
                   </div>
                 </a>
-                
-                <div className="h-px w-full bg-border-slate/50"></div>
-                
-                <a className="flex items-center gap-4 group hover:text-primary transition-colors" href="https://github.com/TanKmt113" target="_blank" rel="noopener noreferrer">
-                  <div className="w-12 h-12 rounded-full bg-surface-variant/35 flex items-center justify-center group-hover:bg-surface-bright transition-colors text-text-secondary group-hover:text-primary">
+
+                <a
+                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors group"
+                  href="https://github.com/TanKmt113"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-zinc-300 group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
                     <Icon icon="mdi:github" className="text-xl" />
                   </div>
-                  <div>
-                    <p className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest mb-0.5">GitHub</p>
-                    <p className="font-body-base text-body-base text-text-primary font-semibold">@TanKmt113</p>
+                  <div className="min-w-0">
+                    <p className="font-mono-label text-[10px] text-zinc-400 uppercase tracking-widest">GitHub</p>
+                    <p className="text-sm text-white font-semibold truncate">@TanKmt113</p>
                   </div>
                 </a>
-                
-                <div className="h-px w-full bg-border-slate/50"></div>
-                
-                <a className="flex items-center gap-4 group hover:text-primary transition-colors" href="https://www.linkedin.com/in/tan-do-0a754a3b8/" target="_blank" rel="noopener noreferrer">
-                  <div className="w-12 h-12 rounded-full bg-surface-variant/35 flex items-center justify-center group-hover:bg-surface-bright transition-colors text-text-secondary group-hover:text-primary">
+
+                <a
+                  className="flex items-center gap-4 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors group"
+                  href="https://www.linkedin.com/in/tan-do-0a754a3b8/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-zinc-300 group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
                     <Icon icon="mdi:linkedin" className="text-xl" />
                   </div>
-                  <div>
-                    <p className="font-mono-label text-mono-label text-text-secondary uppercase tracking-widest mb-0.5">LinkedIn</p>
-                    <p className="font-body-base text-body-base text-text-primary font-semibold">/in/tan-do</p>
+                  <div className="min-w-0">
+                    <p className="font-mono-label text-[10px] text-zinc-400 uppercase tracking-widest">LinkedIn</p>
+                    <p className="text-sm text-white font-semibold truncate">/in/tan-do</p>
                   </div>
                 </a>
               </div>
+            </div>
+
+            <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                Phản hồi trong 24h
+              </span>
+              <span className="font-mono-label text-zinc-500">GMT+7 · Hà Nội</span>
             </div>
           </div>
         </div>

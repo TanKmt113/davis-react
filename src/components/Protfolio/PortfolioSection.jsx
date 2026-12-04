@@ -17,8 +17,14 @@ const FALLBACK_IMAGES = [
 
 function CategoryFilter({ active, onChange, counts }) {
   return (
-    <nav className="mt-8 w-full portfolio-filters" aria-label="Lọc dự án theo danh mục">
-      <div {...wowProps('portfolio-filters-inner mx-auto flex max-w-full flex-wrap items-center justify-center gap-2', 'fadeInUp', { delay: 200 })}>
+    <nav className="mt-2 w-full portfolio-filters" aria-label="Lọc dự án theo danh mục">
+      <div
+        {...wowProps(
+          'portfolio-filters-inner inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full bg-white border border-zinc-200/90 p-1.5 shadow-xs',
+          'fadeInUp',
+          { delay: 120 },
+        )}
+      >
         <FilterPill
           active={active === 'all'}
           onClick={() => onChange('all')}
@@ -33,7 +39,6 @@ function CategoryFilter({ active, onChange, counts }) {
             label={cat.label}
             icon={cat.icon}
             count={counts[cat.id] ?? 0}
-            badgeClass={cat.badgeClass}
           />
         ))}
       </div>
@@ -47,21 +52,25 @@ CategoryFilter.propTypes = {
   counts: PropTypes.object.isRequired,
 };
 
-function FilterPill({ label, icon, count, active, onClick, badgeClass }) {
+function FilterPill({ label, icon, count, active, onClick }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`portfolio-filter-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold border transition-all duration-300 ${
+      className={`portfolio-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
         active
-          ? 'border-primary/40 bg-gradient-to-r from-accent-purple to-primary text-stone-900 shadow-[0_8px_24px_rgba(249,115,22,0.25)] scale-105'
-          : 'border-border-slate bg-white text-text-secondary hover:border-primary/35 hover:text-primary hover:shadow-[0_4px_16px_rgba(249,115,22,0.1)]'
+          ? 'bg-zinc-950 text-white shadow-sm'
+          : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
       }`}
     >
       {icon && <Icon icon={icon} className="text-sm" />}
       <span>{label}</span>
       {count > 0 && (
-        <span className={`ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/80 text-orange-800' : badgeClass ?? 'bg-orange-50 text-orange-700'}`}>
+        <span
+          className={`ml-0.5 px-1.5 py-0.5 rounded-full font-mono-label text-[10px] ${
+            active ? 'bg-white/15 text-white' : 'bg-zinc-100 text-zinc-600'
+          }`}
+        >
           {count}
         </span>
       )}
@@ -75,7 +84,6 @@ FilterPill.propTypes = {
   count: PropTypes.number,
   active: PropTypes.bool,
   onClick: PropTypes.func.isRequired,
-  badgeClass: PropTypes.string,
 };
 
 function ProjectDetailModal({ item, onClose }) {
@@ -92,29 +100,29 @@ function ProjectDetailModal({ item, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-detail-title"
-      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center bg-zinc-950/70 backdrop-blur-sm p-0 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl border border-border-slate bg-surface p-6 max-h-[85vh] overflow-y-auto"
+        className="w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl border border-zinc-200 bg-white p-6 md:p-7 max-h-[88vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex items-start justify-between gap-4 mb-5">
           <div>
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border ${item.categoryMeta.badgeClass}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${item.categoryMeta.badgeClass}`}
             >
               <Icon icon={item.categoryMeta.icon} className="text-sm" />
               {item.categoryMeta.label}
             </span>
-            <h3 id="project-detail-title" className="font-headline-md text-xl text-text-primary font-bold mt-3">
+            <h3 id="project-detail-title" className="font-headline-md text-xl md:text-2xl text-zinc-950 font-bold mt-3 tracking-tight">
               {item.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 w-9 h-9 rounded-full border border-border-slate flex items-center justify-center text-text-secondary hover:text-text-primary"
+            className="shrink-0 w-9 h-9 rounded-full border border-zinc-200 bg-zinc-50 flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
             aria-label="Đóng"
           >
             <Icon icon="material-symbols:close-rounded" className="text-xl" />
@@ -125,41 +133,41 @@ function ProjectDetailModal({ item, onClose }) {
           <img
             src={item.imgLink}
             alt={item.title}
-            className="w-full h-44 object-cover rounded-xl mb-4"
+            className="w-full h-52 object-cover rounded-2xl mb-5 border border-zinc-100"
           />
         ) : null}
 
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className="flex flex-wrap gap-1.5 mb-5">
           {item.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 rounded-md bg-primary/5 text-primary font-mono-label text-[10px] border border-primary/10"
+              className="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 font-mono-label text-[11px] border border-zinc-200/80"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <p className="text-sm text-text-secondary leading-relaxed whitespace-pre-line mb-6">
+        <p className="text-sm md:text-[15px] text-zinc-600 leading-[1.75] whitespace-pre-line mb-6">
           {item.description}
         </p>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5 pt-4 border-t border-zinc-100">
           {item.productLink && item.productLink !== '#' ? (
             <a
               href={item.productLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-accent-purple to-primary text-stone-900 text-xs uppercase font-bold tracking-wider"
+              className="inline-flex items-center px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-primary text-white text-xs font-semibold tracking-wide transition-colors"
             >
-              <Icon icon="material-symbols:visibility-outline" className="mr-1.5 text-base" />
+              <Icon icon="material-symbols:open-in-new-rounded" className="mr-1.5 text-base" />
               Xem demo
             </a>
           ) : null}
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center px-4 py-2 rounded-full border border-border-slate text-text-secondary hover:text-primary text-xs uppercase font-bold tracking-wider"
+            className="inline-flex items-center px-5 py-2.5 rounded-full border border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-50 text-xs font-semibold tracking-wide transition-colors"
           >
             Đóng
           </button>
@@ -198,14 +206,14 @@ function ProjectCard({ item, index, featured = false }) {
       <article
         onClick={handleCardClick}
         {...wowProps(
-          `portfolio-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-slate bg-white shadow-[0_8px_30px_rgba(249,115,22,0.06)] transition-all duration-500 hover:-translate-y-2 hover:border-primary/35 hover:shadow-[0_24px_48px_rgba(249,115,22,0.16)] max-md:cursor-pointer active:max-md:scale-[0.99] ${featured ? 'lg:col-span-2' : ''}`,
+          `portfolio-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(9,9,11,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:border-zinc-300 hover:shadow-[0_24px_48px_-20px_rgba(9,9,11,0.14)] max-md:cursor-pointer active:max-md:scale-[0.99] ${featured ? 'lg:col-span-2' : ''}`,
           'fadeInUp',
-          { delay: 100 + (index % 6) * 80 },
+          { delay: 80 + (index % 6) * 70 },
         )}
       >
-        <div className={`relative overflow-hidden ${featured ? 'aspect-[21/9] sm:aspect-[2.2/1]' : 'aspect-[16/10]'}`}>
+        <div className={`relative overflow-hidden bg-zinc-100 ${featured ? 'aspect-[21/9] sm:aspect-[2.2/1]' : 'aspect-[16/10]'}`}>
           {!imgLoaded && (
-            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-orange-50 to-orange-100" />
+            <div className="absolute inset-0 animate-pulse bg-zinc-100" />
           )}
           <img
             alt={item.title}
@@ -214,31 +222,30 @@ function ProjectCard({ item, index, featured = false }) {
             loading="lazy"
             onLoad={() => setImgLoaded(true)}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/55 via-stone-900/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-zinc-950/5 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-85" />
           <span
-            className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold backdrop-blur-md ${item.categoryMeta.badgeClass}`}
+            className={`absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md bg-white/95 ${item.categoryMeta.badgeClass}`}
           >
             <Icon icon={item.categoryMeta.icon} className="text-sm" />
             {item.categoryMeta.label}
           </span>
-          <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-bold text-orange-700 shadow-sm">
+          <span className="absolute right-3.5 top-3.5 rounded-full bg-zinc-950/75 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold text-white">
             {String(index + 1).padStart(2, '0')}
           </span>
           {featured && (
-            <span className="absolute bottom-3 left-3 rounded-full bg-gradient-to-r from-accent-purple to-primary px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-stone-900 shadow-md">
+            <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-zinc-950/90 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white border border-white/10">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
               Dự án nổi bật
             </span>
           )}
         </div>
 
-        <div className="relative flex flex-1 flex-col p-5 md:p-6">
-          <div className="absolute left-5 top-0 h-1 w-12 -translate-y-1/2 rounded-full bg-gradient-to-r from-accent-purple to-primary md:left-6" />
-
-          <h3 className={`font-bold text-text-primary line-clamp-2 ${featured ? 'text-xl md:text-2xl' : 'text-base md:text-lg'}`}>
+        <div className="relative flex flex-1 flex-col p-6">
+          <h3 className={`font-bold text-zinc-950 tracking-tight line-clamp-2 group-hover:text-primary transition-colors ${featured ? 'text-xl md:text-2xl' : 'text-lg'}`}>
             {item.title}
           </h3>
 
-          <p className={`mt-2 flex-1 text-text-secondary leading-relaxed ${featured ? 'line-clamp-3 text-sm' : 'line-clamp-2 text-xs md:text-sm'}`}>
+          <p className={`mt-2 flex-1 text-zinc-600 leading-relaxed ${featured ? 'line-clamp-3 text-sm md:text-[15px]' : 'line-clamp-2 text-sm'}`}>
             {item.description}
           </p>
 
@@ -246,21 +253,21 @@ function ProjectCard({ item, index, featured = false }) {
             {item.tags.slice(0, featured ? 5 : 3).map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-primary/15 bg-orange-50 px-2.5 py-0.5 font-mono-label text-[10px] text-orange-700"
+                className="rounded-lg border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 font-mono-label text-[11px] text-zinc-700"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2 border-t border-border-slate pt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-zinc-100 pt-4">
             {item.productLink && item.productLink !== '#' ? (
               <a
                 href={item.productLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center rounded-full bg-gradient-to-r from-accent-purple to-primary px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-stone-900 transition-transform hover:scale-105"
+                className="inline-flex items-center rounded-full bg-zinc-950 hover:bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors"
               >
                 <Icon icon="material-symbols:open-in-new-rounded" className="mr-1.5 text-sm" />
                 Xem demo
@@ -269,14 +276,14 @@ function ProjectCard({ item, index, featured = false }) {
             <button
               type="button"
               onClick={openDetail}
-              className="inline-flex items-center rounded-full border border-border-slate px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-text-secondary transition-colors hover:border-primary/40 hover:text-primary"
+              className="inline-flex items-center rounded-full border border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 px-4 py-2 text-xs font-semibold text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer"
             >
               <Icon icon="material-symbols:arrow-outward-rounded" className="mr-1.5 text-sm" />
               Chi tiết
             </button>
           </div>
 
-          <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-wider text-primary/70 md:hidden">
+          <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-wider text-zinc-400 md:hidden">
             Chạm để xem chi tiết
           </p>
         </div>
@@ -341,18 +348,14 @@ const PortfolioSection = ({ portfolioItems, isLoading = false, fetchError = null
   }, [filteredItems, isLoading]);
 
   return (
-    <section id="portfolio" className="relative py-24 w-full z-10 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none z-0 bg-gradient-to-b from-orange-50/80 via-white to-white" />
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute w-[520px] h-[520px] rounded-full bg-primary/10 blur-[130px] top-[8%] left-[-12%]" />
-        <div className="absolute w-[480px] h-[480px] rounded-full bg-accent-purple/40 blur-[120px] bottom-[5%] right-[-10%]" />
-      </div>
-
-      <div className="max-w-container-max mx-auto w-full px-6 relative z-10">
+    <section id="portfolio" className="relative py-20 md:py-28 w-full z-10 overflow-hidden bg-transparent">
+      <div className="max-w-container-max mx-auto w-full px-6 md:px-8 relative z-10">
         <div className="portfolio-heading">
           <SectionHeading
+            eyebrow="04 / Dự án"
             title="Dự Án Đã Thực Hiện"
             subtitle="Một số dự án website, e-commerce và tích hợp hệ thống đã triển khai cho khách hàng doanh nghiệp."
+            align="left"
           />
         </div>
         <CategoryFilter
@@ -364,10 +367,10 @@ const PortfolioSection = ({ portfolioItems, isLoading = false, fetchError = null
         <div className="mt-10">
           {isLoading ? (
             <div className="flex justify-center items-center py-20">
-              <div className="w-10 h-10 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              <div className="w-10 h-10 border-2 border-zinc-300 border-t-zinc-950 rounded-full animate-spin" />
             </div>
           ) : filteredItems.length > 0 ? (
-            <div className="portfolio-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div className="portfolio-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
               {filteredItems.map((item, index) => (
                 <ProjectCard
                   key={`${item.title}-${item.category}`}
@@ -378,9 +381,9 @@ const PortfolioSection = ({ portfolioItems, isLoading = false, fetchError = null
               ))}
             </div>
           ) : (
-            <div className="text-center py-20">
-              <Icon icon="material-symbols:search-off-rounded" className="text-6xl text-text-secondary/40 mx-auto mb-4" />
-              <p className="font-body-lg text-body-lg text-text-secondary">
+            <div className="text-center py-20 rounded-3xl border border-zinc-200 bg-white">
+              <Icon icon="material-symbols:search-off-rounded" className="text-5xl text-zinc-300 mx-auto mb-4" />
+              <p className="font-body-base text-base text-zinc-600">
                 {fetchError
                   ? 'Không thể tải dự án từ Supabase. Vui lòng kiểm tra cấu hình.'
                   : 'Không có dự án nào trong lĩnh vực này.'}
@@ -389,7 +392,7 @@ const PortfolioSection = ({ portfolioItems, isLoading = false, fetchError = null
                 <button
                   type="button"
                   onClick={() => setActiveCategory('all')}
-                  className="mt-4 px-4 py-2 rounded-full border border-border-slate text-sm hover:border-primary/40"
+                  className="mt-4 px-5 py-2 rounded-full bg-zinc-950 text-white text-xs font-semibold hover:bg-primary transition-colors"
                 >
                   Xem tất cả dự án
                 </button>

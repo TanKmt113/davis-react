@@ -7,53 +7,47 @@ const Skill = ({ data }) => {
   const { title, text, categories = [] } = data;
 
   return (
-    <section id="skills" className="relative py-24 bg-transparent overflow-hidden z-10">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute w-[400px] h-[400px] rounded-full bg-accent-purple/10 blur-[100px] top-[10%] right-[-5%]"></div>
-        <div className="absolute w-[400px] h-[400px] rounded-full bg-primary-container/10 blur-[100px] bottom-[10%] left-[-5%]"></div>
-      </div>
-
-      <div className="max-w-container-max mx-auto w-full px-6 relative z-10">
-        <div className="mb-16 text-center">
-          <SectionHeading title="Kỹ năng chuyên môn" />
-          <h2 {...wowProps('font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-text-primary mb-4 bg-clip-text text-transparent bg-gradient-to-r from-text-primary to-text-secondary', 'fadeInUp', { delay: 100 })}>
-            {title}
-          </h2>
-          <p {...wowProps('font-body-lg text-body-lg text-text-secondary max-w-3xl mx-auto leading-relaxed', 'fadeInUp', { delay: 200 })}>
-            {text}
-          </p>
-        </div>
+    <section id="skills" className="relative py-20 md:py-28 bg-transparent overflow-hidden z-10">
+      <div className="max-w-container-max mx-auto w-full px-6 md:px-8 relative z-10">
+        <SectionHeading
+          eyebrow="02 / Kỹ năng"
+          title={title || 'Kỹ năng chuyên môn'}
+          subtitle={text}
+          align="left"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {categories.map((cat, idx) => (
-            <div 
+            <div
               key={idx}
               {...wowProps(
-                'glass-card rounded-2xl p-8 border border-border-slate bg-surface/30 backdrop-blur-xl transition-all duration-400 hover:-translate-y-2 hover:bg-surface/50 hover:border-primary/20 hover:shadow-[0_20px_40px_rgba(249,115,22,0.15)] relative overflow-hidden group h-full flex flex-col',
+                'rounded-3xl p-7 md:p-8 border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(9,9,11,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-[0_18px_40px_-20px_rgba(9,9,11,0.12)] relative overflow-hidden group h-full flex flex-col',
                 'fadeInUp',
-                { delay: 200 + idx * 120 },
+                { delay: 100 + idx * 100 },
               )}
             >
-              {/* Top gradient border overlay on card hover */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-purple to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
-
-              <div className="flex flex-col items-center text-center mb-6">
-                <div className="p-3 bg-surface-variant/50 rounded-xl border border-border-slate/50 flex items-center justify-center mb-4">
-                  <Icon icon={cat.icon} className={`text-2xl ${cat.iconColor}`} />
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 bg-zinc-100 group-hover:bg-orange-50 rounded-2xl border border-zinc-200/80 group-hover:border-orange-200 flex items-center justify-center transition-colors duration-300">
+                  <Icon icon={cat.icon} className={`text-2xl text-zinc-900 group-hover:text-primary transition-colors ${cat.iconColor || ''}`} />
                 </div>
-                <h3 className="font-headline-md text-headline-md text-text-primary font-semibold">{cat.title}</h3>
+                <span className="font-mono-label text-xs text-zinc-400 font-semibold">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
               </div>
 
-              <p className="font-body-base text-body-base text-text-secondary mb-6 leading-relaxed text-center flex-grow">
+              <h3 className="font-headline-md text-xl text-zinc-950 font-bold tracking-tight mb-3">
+                {cat.title}
+              </h3>
+
+              <p className="font-body-base text-sm md:text-[15px] text-zinc-600 mb-6 leading-relaxed flex-grow">
                 {cat.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 justify-center mt-auto">
+              <div className="flex flex-wrap gap-2 pt-5 border-t border-zinc-100 mt-auto">
                 {cat.skills.map((skill, sIdx) => (
-                  <span 
-                    key={sIdx} 
-                    className="bg-primary/5 hover:bg-primary/20 text-primary hover:text-text-primary px-3.5 py-1.5 rounded-full font-mono-label text-mono-label border border-primary/10 transition-all duration-300 cursor-pointer"
+                  <span
+                    key={sIdx}
+                    className="bg-zinc-100/80 hover:bg-orange-50 text-zinc-800 hover:text-primary px-3 py-1.5 rounded-lg font-mono-label text-xs border border-zinc-200/70 hover:border-orange-200 transition-colors duration-200"
                   >
                     {skill}
                   </span>
